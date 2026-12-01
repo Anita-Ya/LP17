@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="gu">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ઓર્ડર પ્રાપ્ત થયો - Slimax Powder</title>
+
+  <!-- Google Fonts: Noto Sans Gujarati, Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* CSS Reset & Variables */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #4E342E;
+      --primary-dark: #261713;
+      --accent: #C6A227;
+      --accent-dark: #D48806;
+      --gold-border: rgba(198, 162, 39, 0.4);
+      --green: #4E9B34;
+      --green-light: #EDF7E8;
+      --text-dark: #2D1A16;
+      --text-muted: #55433C;
+      --bg-page: #FBF6EC;
+    }
+
+    body {
+      font-family: 'Noto Sans Gujarati', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #EDE4D8;
+      color: var(--text-dark);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Mobile Container max-width 450px matching main landing page */
+    .thankyou-wrapper {
+      width: 100%;
+      max-width: 450px;
+      min-height: 100vh;
+      background: var(--bg-page);
+      padding: 22px 18px 40px;
+      position: relative;
+      box-shadow: 0 0 28px rgba(78, 52, 46, 0.16);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Back Link */
+    .back-nav {
+      margin-bottom: 24px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--accent-dark);
+      transform: translateX(-3px);
+    }
+
+    /* Main Success Message Section */
+    .success-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .success-check-circle {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--green-light);
+      border: 3.5px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(78, 155, 52, 0.2);
+    }
+
+    .success-check-circle svg {
+      width: 42px;
+      height: 42px;
+      stroke: var(--green);
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .congrats-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .order-success-sub {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35;
+      margin-bottom: 10px;
+      padding: 0 10px;
+    }
+
+    .contact-notice {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      line-height: 1.5;
+      max-width: 340px;
+    }
+
+    /* Product & Delivery Flow Box */
+    .flow-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1.5px solid var(--gold-border);
+      padding: 22px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(78, 52, 46, 0.08);
+    }
+
+    .flow-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flow-img-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(198, 162, 39, 0.35);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .flow-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .flow-icon-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 18px;
+      border: 2px solid #52A838;
+      background: #F4FBF1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(82, 168, 56, 0.12);
+    }
+
+    .flow-label {
+      margin-top: 10px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .flow-arrow {
+      color: var(--accent-dark);
+      font-size: 24px;
+      font-weight: 700;
+      opacity: 0.9;
+      margin-top: -24px;
+    }
+
+    /* Stepper / Order Status Bar - Dark Ayurvedic Chocolate Theme */
+    .order-status-bar {
+      background: var(--primary-dark);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      border: 1px solid rgba(198, 162, 39, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .status-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .status-col.right {
+      text-align: right;
+    }
+
+    .status-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .status-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: #DFC052;
+    }
+
+    /* Warning / Important Notice Box */
+    .warning-notice-box {
+      background: #FFF9E6;
+      border-left: 5px solid var(--accent-dark);
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: #5C4312;
+      line-height: 1.5;
+      box-shadow: 0 2px 8px rgba(212, 136, 6, 0.1);
+    }
+
+    .warning-notice-box strong {
+      color: var(--accent-dark);
+      font-weight: 800;
+      margin-right: 2px;
+    }
+
+    /* Next Steps Card ("आगे क्या होगा?") */
+    .next-steps-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1.5px solid var(--gold-border);
+      padding: 22px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(78, 52, 46, 0.08);
+    }
+
+    .next-steps-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: #2D1A16;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .step-check-icon {
+      color: #52A838;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    /* Reassurance Strip */
+    .reassurance-strip {
+      background: #FFFFFF;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      text-align: center;
+      color: var(--primary);
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(78, 52, 46, 0.06);
+    }
+
+    /* Footer */
+    .thankyou-footer {
+      margin-top: auto;
+      text-align: center;
+      font-size: 13px;
+      color: #7D6B63;
+      font-weight: 600;
+      padding-top: 10px;
+    }
+      font-weight: 600;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="thankyou-wrapper">
+
+    <!-- Top Navigation: Back to Home -->
+    <div class="back-nav">
+      <a href="index.html" class="back-btn">
+        <span>←</span> પાછા જાઓ
+      </a>
+    </div>
+
+    <!-- Main Success Hero -->
+    <div class="success-hero">
+      <div class="success-check-circle">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <h1 class="congrats-title">અભિનંદન!</h1>
+      <h2 class="order-success-sub">તમારો ઓર્ડર સફળતાપૂર્વક પ્રાપ્ત થઈ ગયો છે</h2>
+      <p class="contact-notice">અમારી ટીમ WhatsApp / કૉલ દ્વારા જલ્દી જ તમારો સંપર્ક કરશે.</p>
+    </div>
+
+    <!-- Product & Delivery Milestone Box -->
+    <div class="flow-card">
+      <!-- Product -->
+      <div class="flow-item">
+        <div class="flow-img-box">
+          <img src="images/product-image.avif?v=10" alt="Slimax Powder Product">
+        </div>
+        <span class="flow-label">Product</span>
+      </div>
+
+      <!-- Arrow -->
+      <div class="flow-arrow">➔</div>
+
+      <!-- Delivery -->
+      <div class="flow-item">
+        <div class="flow-icon-box">
+          <svg viewBox="0 0 24 24" width="46" height="46" fill="#52A838">
+            <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-2 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+          </svg>
+        </div>
+        <span class="flow-label">Delivery</span>
+      </div>
+    </div>
+
+    <!-- Stepper / Status Bar -->
+    <div class="order-status-bar">
+      <div class="status-col">
+        <span class="status-title">તમારો ઓર્ડર</span>
+        <span class="status-sub">Order Placed</span>
+      </div>
+      <div class="status-col right">
+        <span class="status-title">ડિસ્પેચ</span>
+        <span class="status-sub">In Dispatch</span>
+      </div>
+    </div>
+
+    <!-- Warning / Important Notice -->
+    <div class="warning-notice-box">
+      <strong>⚠️ Important:</strong> જો તમે ખોટો મોબાઇલ નંબર અથવા સરનામું નાખ્યું હોય, તો કૃપા કરીને તરત જ રિપ્લાય કરીને સાચી વિગતો મોકલો.
+    </div>
+
+    <!-- Next Steps Card ("હવે આગળ શું થશે?") -->
+    <div class="next-steps-card">
+      <h3 class="next-steps-title">હવે આગળ શું થશે?</h3>
+      <ul class="steps-list">
+        <li class="step-item">
+          <span class="step-check-icon">✓</span>
+          <span>24 કલાકની અંદર કૉલ કરીને ઓર્ડર confirm કરીશું</span>
+        </li>
+        <li class="step-item">
+          <span class="step-check-icon">✓</span>
+          <span>તમારા સરનામાની પુષ્ટિ કરીને ડિલિવરી નક્કી કરીશું</span>
+        </li>
+        <li class="step-item">
+          <span class="step-check-icon">✓</span>
+          <span>3-5 દિવસમાં Slimax Powder તમારા ઘરે પહોંચી જશે</span>
+        </li>
+        <li class="step-item">
+          <span class="step-check-icon">✓</span>
+          <span>COD - ડિલિવરી સમયે પૈસા ચૂકવો</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Team Contact Reassurance Strip -->
+    <div class="reassurance-strip">
+      અમારી ટીમ ડિલિવરી કન્ફર્મ કરવા માટે તમારો સંપર્ક કરશે.
+    </div>
+
+    <!-- Footer Copyright -->
+    <div class="thankyou-footer">
+      Slimax Powder © All Rights Reserved
+    </div>
+
+  </div>
+
+</body>
+
+</html>
